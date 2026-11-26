@@ -51,10 +51,10 @@
           <tr><th>Approach</th><th>Apply precision</th><th>Apply recall</th><th>Accuracy</th><th>Right reason</th><th>Cost</th></tr>
         </thead>
         <tbody>
-          <tr><td>Keyword baseline (no LLM)</td><td>54/98 = 55%</td><td>54/70 = 77%</td><td>111/200 = 56%</td><td>–</td><td>$0</td></tr>
+          <tr><td>Keyword baseline (no LLM)</td><td>54/98 = 55.1%</td><td>54/70 = 77.1%</td><td>111/200 = 55.5%</td><td>–</td><td>$0</td></tr>
           <tr><td>Direct prompt · Haiku 5.5</td><td>70/70 = 100%</td><td>70/70 = 100%</td><td>199/200 = 99.5%</td><td>199/200 = 99.5%</td><td>$0.03</td></tr>
           <tr class="best"><td>Pipeline · Haiku 5.5</td><td>70/70 = 100%</td><td>70/70 = 100%</td><td>200/200 = 100%</td><td>200/200 = 100%</td><td>$0.05</td></tr>
-          <tr><td>Direct prompt · Sonnet 5.5</td><td>67/70 = 96%</td><td>67/70 = 96%</td><td>188/200 = 94%</td><td>187/200 = 94%</td><td>$0.17</td></tr>
+          <tr><td>Direct prompt · Sonnet 5.5</td><td>67/70 = 95.7%</td><td>67/70 = 95.7%</td><td>188/200 = 94%</td><td>187/200 = 93.5%</td><td>$0.17</td></tr>
           <tr><td>Pipeline · Sonnet 5.5</td><td>70/70 = 100%</td><td>70/70 = 100%</td><td>200/200 = 100%</td><td>200/200 = 100%</td><td>$0.44</td></tr>
           <tr><td>Direct prompt · Opus 5.5</td><td>70/70 = 100%</td><td>70/70 = 100%</td><td>200/200 = 100%</td><td>200/200 = 100%</td><td>$0.62</td></tr>
           <tr><td>Pipeline · Opus 5.5</td><td>70/70 = 100%</td><td>70/70 = 100%</td><td>200/200 = 100%</td><td>200/200 = 100%</td><td>$0.97</td></tr>
@@ -62,7 +62,7 @@
       </table>
     </div>
     <p class="note">Apply precision is how many of the postings an approach said to apply to it should have. Right reason means the verdict and the deciding field are both right. In the direct prompt, the LLM gives the verdict itself; it exists only as a comparison. Cost covers the whole run (200 synthetic plus 5 real postings) at batch price.</p>
-    <p>Keyword rules got 56%. They have no FLAG, so every posting that needed a human look counted as wrong. The pipeline scored 100% on all three models. The direct prompt ranged from 94% on Sonnet to 100% on Opus, and most of Sonnet's misses applied the rules in the wrong order, which in the pipeline is tested code. Haiku is the default because it tied the best score at $0.05 for the whole run, against $0.97 for Opus.</p>
+    <p>Keyword rules got 55.5%. They have no FLAG, so every posting that needed a human look counted as wrong. The pipeline scored 100% on all three models. The direct prompt ranged from 94% on Sonnet to 100% on Opus, and most of Sonnet's misses applied the rules in the wrong order, which in the pipeline is tested code. Haiku is the default because it tied the best score at $0.05 for the whole run, against $0.97 for Opus.</p>
     <p>On this benchmark, accuracy alone doesn't justify the pipeline, since the direct prompt on Opus also scored 100%. The pipeline earns its place elsewhere. Its quotes are checked against the posting (all 377 of the direct prompt's quotes were accurate too, but nothing checked them), its rules can't change between models, and a wrong answer points to one misread field that can be tested and fixed.</p>
     <p>The scores are an upper bound, because the postings are synthetic. Only 5 real postings are hand-labeled. Every LLM approach got all 5 right and the baseline got 3, but all 5 are SKIPs, so they say nothing about apply precision.</p>
   </section>

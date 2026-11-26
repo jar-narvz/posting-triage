@@ -129,10 +129,10 @@ Full eval run, Oct 24, 2026: 200 synthetic postings (seed 2027) through the Batc
 
 | Approach | Apply precision | Apply recall | Accuracy | Right reason | Cost |
 |---|---|---|---|---|---|
-| Keyword baseline (no LLM) | 54/98 = 55% | 54/70 = 77% | 111/200 = 56% | – | $0 |
+| Keyword baseline (no LLM) | 54/98 = 55.1% | 54/70 = 77.1% | 111/200 = 55.5% | – | $0 |
 | Direct prompt · Haiku 5.5 | 70/70 = 100% | 70/70 = 100% | 199/200 = 99.5% | 199/200 = 99.5% | $0.03 |
 | **Pipeline · Haiku 5.5** | **70/70 = 100%** | **70/70 = 100%** | **200/200 = 100%** | **200/200 = 100%** | **$0.05** |
-| Direct prompt · Sonnet 5.5 | 67/70 = 96% | 67/70 = 96% | 188/200 = 94% | 187/200 = 94% | $0.17 |
+| Direct prompt · Sonnet 5.5 | 67/70 = 95.7% | 67/70 = 95.7% | 188/200 = 94% | 187/200 = 93.5% | $0.17 |
 | Pipeline · Sonnet 5.5 | 70/70 = 100% | 70/70 = 100% | 200/200 = 100% | 200/200 = 100% | $0.44 |
 | Direct prompt · Opus 5.5 | 70/70 = 100% | 70/70 = 100% | 200/200 = 100% | 200/200 = 100% | $0.62 |
 | Pipeline · Opus 5.5 | 70/70 = 100% | 70/70 = 100% | 200/200 = 100% | 200/200 = 100% | $0.97 |
@@ -141,7 +141,7 @@ Full eval run, Oct 24, 2026: 200 synthetic postings (seed 2027) through the Batc
 
 **What it shows**
 
-- **Any LLM approach beats keyword rules:** 56% → 94–100% accuracy. Keyword rules have no FLAG at all: every posting that needed a human look was wrongly answered APPLY or SKIP.
+- **Any LLM approach beats keyword rules:** 55.5% → 94–100% accuracy. Keyword rules have no FLAG at all: every posting that needed a human look was wrongly answered APPLY or SKIP.
 - **The pipeline scored 100% on every model; the direct prompt's accuracy depended on the model** (94–100%). Most of Sonnet's direct misses broke a decision rule rather than misreading the posting: five times it FLAGged an ambiguous role type when another rule had already SKIPped. In the pipeline, "any SKIP beats any FLAG" is code, so that mistake can't happen.
 - **Haiku is the default model.** It ties the best score for about 1/20 the cost of Opus (the rule: the cheapest model within 5 points of the best apply precision).
 
