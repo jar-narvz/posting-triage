@@ -13,7 +13,7 @@ from posting_triage.batch import immediate
 from posting_triage.evaluate import score
 from posting_triage.profile import Profile
 from posting_triage.run_eval import (
-    collect, cost, format_confusion, load_env, real_postings, report, run_llm, saved_direct_quotes, texts,
+    collect, cost, format_confusion, load_env, percent, ratio, real_postings, report, run_llm, saved_direct_quotes, texts,
 )
 from posting_triage.synthetic import generate
 from test_batch import good, message
@@ -178,3 +178,21 @@ def test_load_env_sets_missing_keys_only(tmp_path, monkeypatch):
 
 def test_missing_env_file_is_fine(tmp_path):
     load_env(tmp_path / "nope")
+
+
+@pytest.mark.parametrize("num, den, shown", [
+    (200, 200, "100%"),   # exact whole percents stay whole
+    (3, 10, "30%"),
+    (0, 7, "0%"),
+    (199, 200, "99.5%"),  # used to print as "100%"
+    (111, 200, "55.5%"),  # used to print as "56%"
+    (2, 3, "66.6%"),      # cut, not rounded up to 66.7%
+    (1999, 2000, "99.9%"),  # never shows 100% unless every answer was right
+])
+def test_percent_never_rounds_up(num, den, shown):
+    assert percent(num, den) == shown
+
+
+def test_ratio_shows_the_counts_and_percent():
+    assert ratio(199, 200) == "199/200 = 99.5%"
+    assert ratio(0, 0) == "0/0 = n/a"

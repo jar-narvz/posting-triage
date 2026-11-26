@@ -121,8 +121,20 @@ def collect(run_root, profile, postings, models):
 # Report
 
 
+def percent(num, den):
+    """num/den as a percent: whole when exact, else one decimal, never rounded up.
+
+    Rounding to a whole number turned 199/200 into "100%". Truncating instead of
+    rounding means a printed score is never higher than the real one.
+    """
+    if num * 100 % den == 0:
+        return f"{num * 100 // den}%"
+    tenths = num * 1000 // den  # integer math, so no float error at the cut
+    return f"{tenths // 10}.{tenths % 10}%"
+
+
 def ratio(num, den):
-    return f"{num}/{den} = {num / den:.0%}" if den else f"{num}/0 = n/a"
+    return f"{num}/{den} = {percent(num, den)}" if den else f"{num}/0 = n/a"
 
 
 def scored(postings, predictions):
@@ -172,7 +184,7 @@ def format_fields(postings, fields, profile):
     for name, by_id in fields.items():
         answered = [p for p in postings if p["id"] in by_id]
         acc = field_accuracy([p["gold"] for p in answered], [by_id[p["id"]] for p in answered], profile)
-        lines.append(f"  {name:22}" + "".join(f"{right / total:>12.0%}" if total else f"{'n/a':>12}"
+        lines.append(f"  {name:22}" + "".join(f"{percent(right, total):>12}" if total else f"{'n/a':>12}"
                                               for right, total in acc.values()))
     return lines
 
