@@ -13,3 +13,6 @@ __pycache__/
 
 # eval runs: raw API responses (quotes from real postings)
 data/runs/
+
+# macOS Finder metadata
+.DS_Store
